@@ -42,6 +42,15 @@ h1{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:clam
 .train.moving .chug{animation:chug .18s linear infinite}
 @keyframes chug{50%{transform:translateY(-2px)}}
 .stm{position:fixed;border-radius:50%;pointer-events:none;z-index:55;background:radial-gradient(circle,#fff 0,#dbe6cc 75%);box-shadow:0 0 6px rgba(255,255,255,.8)}
+.pt{position:fixed;pointer-events:none;z-index:55;left:0;top:0}
+.ring{width:40px;height:40px;border-radius:50%;border:3px solid}
+.star{width:16px;height:16px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.hrt{font-size:20px;line-height:1}
+.lan{width:14px;height:18px;border-radius:7px;box-shadow:0 0 12px #ffb35c}
+.bub{border-radius:50%}
+.drop{width:3px;height:16px;border-radius:3px;background:#5fa8d3}
+.snow{width:8px;height:8px;border-radius:50%;background:#7fb4e6;box-shadow:0 0 4px #fff}
+.foot{width:10px;height:16px;border-radius:50% 50% 45% 45%;background:#9aa38f}
 .rnote{margin:10px 0 0;color:var(--soft);font-size:14px}
 h2{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:26px;line-height:1.2;margin:0 0 4px}
 .card>p{margin:0 0 14px;color:var(--soft)}
@@ -194,7 +203,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <button type="button" class="st" data-i="2"><i></i><b>宜蘭・羅東</b></button>
 <button type="button" class="st" data-i="3"><i></i><b>台北</b></button>
 </div>
-<p class="rnote">點站名，火車會開過去。</p>
+
 </section>
 
 <section class="card">
@@ -288,27 +297,42 @@ const burst=(x,y,n)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Ma
 const rain=()=>{if(RM)return;const W=innerWidth,H=innerHeight;for(let i=0;i<80;i++){mk(Math.random()*W,-24,(Math.random()-.5)*140,H+60,1900+Math.random()*1500,false,Math.random()*900)}};
 
 const floatTxt=(x,y,t)=>{const e=document.createElement("span");e.className="ft";e.textContent=t;e.style.left=x+"px";e.style.top=y+"px";document.body.appendChild(e);const an=e.animate([{transform:"translate(-50%,0) scale(.8)",opacity:0},{transform:"translate(-50%,-14px) scale(1.1)",opacity:1,offset:.2},{transform:"translate(-50%,-56px) scale(1)",opacity:0}],{duration:1200,easing:"ease-out"});an.onfinish=()=>e.remove()};
+
+const pick=a=>a[Math.random()*a.length|0],rnd=(a,b)=>a+Math.random()*(b-a);
+const P=(cls,x,y,frames,opt,css,text)=>{const e=document.createElement("span");e.className="pt "+cls;e.style.left=x+"px";e.style.top=y+"px";if(css)Object.assign(e.style,css);if(text)e.textContent=text;document.body.appendChild(e);const a=e.animate(frames,Object.assign({fill:"backwards",easing:"ease-out"},opt));a.onfinish=()=>e.remove()};
+const C="translate(-50%,-50%)";
+const rings=(x,y,col,n)=>{if(RM)return;for(let i=0;i<(n||3);i++)P("ring",x,y,[{transform:C+" scale(.2)",opacity:.9},{transform:C+" scale(2.6)",opacity:0}],{duration:900,delay:i*180},{borderColor:col})};
+const twinkle=(x,y,n,sp)=>{if(RM)return;for(let i=0;i<n;i++)P("star",x+rnd(-sp,sp),y+rnd(-sp*.6,sp*.6),[{transform:C+" scale(0) rotate(0deg)",opacity:0},{transform:C+" scale(1.2) rotate(45deg)",opacity:1,offset:.4},{transform:C+" scale(0) rotate(90deg)",opacity:0}],{duration:900,delay:i*110},{background:pick(["#ffd34d","#f5b400","#ff9fbf"])})};
+const hearts=(x,y,n)=>{if(RM)return;for(let i=0;i<n;i++){const sw=rnd(-30,30);P("hrt",x+rnd(-20,20),y,[{transform:"translate(-50%,0) scale(.5)",opacity:0},{opacity:1,offset:.15},{transform:`translate(calc(-50% + ${sw}px),-100px) scale(1.2)`,opacity:0}],{duration:1500,delay:i*130},{color:pick(["#ff6f9f","#ff86b0","#ffb3cb"])},"♥")}};
+const lanterns=(x,y,n)=>{if(RM)return;for(let i=0;i<n;i++){const s=rnd(6,12);P("lan",x+rnd(-50,50),y,[{transform:"translate(-50%,0)",opacity:0},{transform:`translate(calc(-50% + ${s}px),-40px)`,opacity:1,offset:.3},{transform:`translate(calc(-50% - ${s}px),-95px)`,opacity:.9,offset:.7},{transform:"translate(-50%,-140px)",opacity:0}],{duration:2400,delay:i*160,easing:"linear"},{background:pick(["#ff6a3d","#ff9a3d","#ffc94d","#e8423b"])})}};
+const bubbles=(x,y,n,cols)=>{if(RM)return;for(let i=0;i<n;i++){const s=rnd(8,16);P("bub",x+rnd(-30,30),y,[{transform:C+" scale(.4)",opacity:0},{transform:`translate(-50%,-50%) translateY(-50px) scale(1)`,opacity:1,offset:.6},{transform:`translate(-50%,-50%) translateY(-75px) scale(1.8)`,opacity:0}],{duration:1100,delay:i*80},{width:s+"px",height:s+"px",background:pick(cols)})}};
+const rainDrops=(x,y,w,n)=>{if(RM)return;for(let i=0;i<n;i++)P("drop",x+rnd(-w/2,w/2),y-60,[{transform:"translate(-50%,0) rotate(12deg)",opacity:0},{opacity:.9,offset:.2},{transform:"translate(calc(-50% - 14px),80px) rotate(12deg)",opacity:0}],{duration:650,delay:rnd(0,700),easing:"ease-in"})};
+const snow=(x,y,w,n)=>{if(RM)return;for(let i=0;i<n;i++){const sw=rnd(-16,16);P("snow",x+rnd(-w/2,w/2),y-50,[{transform:"translate(-50%,0)",opacity:0},{transform:`translate(calc(-50% + ${sw}px),35px)`,opacity:1,offset:.5},{transform:"translate(-50%,75px)",opacity:0}],{duration:1700,delay:rnd(0,600),easing:"linear"})}};
+const steps=(x,y)=>{if(RM)return;for(let i=0;i<6;i++)P("foot",x+i*24,y+(i%2?7:-7),[{transform:C+" rotate(90deg) scale(.4)",opacity:0},{transform:C+" rotate(90deg) scale(1)",opacity:.8,offset:.15},{transform:C+" rotate(90deg) scale(1)",opacity:.8,offset:.6},{transform:C+" rotate(90deg) scale(1)",opacity:0}],{duration:1500,delay:i*160})};
+const shake=el=>{if(!RM)el.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(-4px)"},{transform:"translateX(3px)"},{transform:"translateX(0)"}],{duration:420})};
+const jelly=el=>{if(!RM)el.animate([{transform:"scale(1,1)"},{transform:"scale(1.12,.88)"},{transform:"scale(.92,1.08)"},{transform:"scale(1.04,.96)"},{transform:"scale(1,1)"}],{duration:550})};
 const say={moon:["晚安～","月亮在偷看"],cup:["+1 抹茶","微苦，但很好喝"],pot:["咕嘟咕嘟","好香"],balloon:["砰！","破了…等一下會再長出來"]};
 document.querySelector(".stickers").addEventListener("click",ev=>{
  const g=ev.target.closest(".tap");if(!g)return;
  const k=g.dataset.k,r=g.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,arr=say[k];
  if(k==="balloon"){
   if(g.dataset.gone)return;g.dataset.gone="1";
-  floatTxt(x,r.top,arr[Math.random()*arr.length|0]);burst(x,y,22);
+  floatTxt(x,r.top,arr[Math.random()*arr.length|0]);rings(x,y,"#ff6f9f",2);burst(x,y,22);
   const pa=g.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.4)"}],{duration:RM?1:180,fill:"forwards"});
   setTimeout(()=>{pa.cancel();if(!RM)g.animate([{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"cubic-bezier(.3,1.6,.5,1)"});delete g.dataset.gone},2200);
   return}
- floatTxt(x,r.top,arr[Math.random()*arr.length|0]);burst(x,y,10);
+ floatTxt(x,r.top,arr[Math.random()*arr.length|0]);
+ if(k==="moon")twinkle(x,y,9,60);else if(k==="cup")bubbles(x,r.top+20,12,["#8fae45","#6f9a2c","#b9d672","#2b3b14"]);else steam(x,r.top+10,12,70);
  if(!RM)g.animate([{transform:"scale(1)"},{transform:"scale(1.15) rotate(-6deg)"},{transform:"scale(.96) rotate(3deg)"},{transform:"scale(1)"}],{duration:450,easing:"ease-out"});
 });
 const steam=(x,y,n,spread)=>{if(RM)return;for(let i=0;i<n;i++){const e=document.createElement("span");e.className="stm";const s=10+Math.random()*16;e.style.width=e.style.height=s+"px";e.style.left=(x+(Math.random()-.5)*(spread||40))+"px";e.style.top=y+"px";document.body.appendChild(e);const an=e.animate([{transform:"translate(-50%,0) scale(.5)",opacity:0},{opacity:.95,offset:.2},{transform:`translate(-50%,${-60-Math.random()*60}px) scale(1.7)`,opacity:0}],{duration:1400+Math.random()*700,delay:i*90,easing:"ease-out",fill:"backwards"});an.onfinish=()=>e.remove()}};
 const route=document.getElementById("route"),train=document.getElementById("train"),sts=[...route.querySelectorAll(".st")];
 let cur=0,tour=[],puffT=0;
 const stFx=[
- r=>{floatTxt(r.x,r.top,"集合！");burst(r.x,r.y,8)},
+ r=>{floatTxt(r.x,r.top,"集合！");rings(r.x,r.y,"#ff6f9f")},
  r=>{floatTxt(r.x,r.top,"泡湯～");steam(r.x,r.y,14,60)},
- r=>{floatTxt(r.x,r.top,"夜市！");burst(r.x,r.y,20)},
- r=>{floatTxt(r.x,r.top,"下次再來！");burst(r.x,r.y,12)}
+ r=>{floatTxt(r.x,r.top,"夜市！");lanterns(r.x,r.y,10)},
+ r=>{floatTxt(r.x,r.top,"下次再來！");hearts(r.x,r.y,8)}
 ];
 const moveTo=(i,fx)=>{
  if(i===cur&&!fx){const b=sts[i].getBoundingClientRect();stFx[i]({x:b.left+b.width/2,y:b.top+12,top:b.top});return}
@@ -322,16 +346,16 @@ route.addEventListener("click",ev=>{const s=ev.target.closest(".st");if(!s)retur
 if("IntersectionObserver" in window&&!RM){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();tour=[setTimeout(()=>moveTo(1,1),500),setTimeout(()=>moveTo(2,1),2300),setTimeout(()=>moveTo(3,1),4100)]},{threshold:.8});io.observe(route)}
 const zzz=(x,y)=>{["z","Z","Z…"].forEach((t,i)=>setTimeout(()=>floatTxt(x+i*14,y-i*8,t),i*220))};
 const actFx={
- go:r=>{floatTxt(r.x,r.top,"出發！");burst(r.x,r.y,10)},
+ go:(r,b)=>{floatTxt(r.x,r.top,"嘟嘟！");rings(r.x,r.y,"#b9d672",2);shake(b)},
  onsen:r=>{floatTxt(r.x,r.top,"泡湯～");steam(r.x,r.y,12,50)},
- market:r=>{floatTxt(r.x,r.top,"好熱鬧");burst(r.x,r.y,18)},
+ market:r=>{floatTxt(r.x,r.top,"好熱鬧");lanterns(r.x,r.y,8)},
  sleep:r=>{zzz(r.x,r.top)},
- sea:r=>{floatTxt(r.x,r.top,"海！");burst(r.x,r.y,14)},
- hill:r=>{floatTxt(r.x,r.top,"好高");burst(r.x,r.y,12)},
- full:r=>{floatTxt(r.x,r.top,"好飽…");steam(r.x,r.y,4,20)},
+ sea:r=>{floatTxt(r.x,r.top,"海！");rings(r.x,r.y,"#4b9ea3",4)},
+ hill:r=>{floatTxt(r.x,r.top,"好多燈");twinkle(r.x,r.top,10,70)},
+ full:(r,b)=>{floatTxt(r.x,r.top,"好飽…");jelly(b)},
  home:r=>{floatTxt(r.x,r.top,"回台北");tour.forEach(clearTimeout);tour=[];moveTo(3,1)}
 };
-const hitAct=b=>{const r=b.getBoundingClientRect();b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),700);if(!RM)b.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"});actFx[b.dataset.a]({x:r.left+r.width/2,y:r.top+r.height/2,top:r.top})};
+const hitAct=b=>{const r=b.getBoundingClientRect();b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),700);const k=b.dataset.a;if(!RM&&k!=="go"&&k!=="full")b.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"});actFx[k]({x:r.left+r.width/2,y:r.top+r.height/2,top:r.top},b)};
 document.getElementById("days").addEventListener("click",ev=>{
  const a=ev.target.closest(".act");if(a){hitAct(a);return}
  const d=ev.target.closest(".dy");if(!d)return;
@@ -340,12 +364,13 @@ document.getElementById("days").addEventListener("click",ev=>{
 const pack=document.getElementById("pack"),packMsg=document.getElementById("packMsg");
 pack.addEventListener("change",ev=>{
  const t=ev.target,r=t.parentElement.getBoundingClientRect();
- if(t.checked)burst(r.left+28,r.top+r.height/2,8);
+ const L=t.parentElement,cy=r.top+r.height/2,cx=r.left+r.width/2;
+ if(t.checked){({p1:()=>{floatTxt(cx,r.top,"咕嚕…");jelly(L)},p2:()=>steps(r.left+120,cy),p3:()=>{floatTxt(cx,r.top,"好冷");snow(cx,r.top,r.width*.8,14);shake(L)},p4:()=>{floatTxt(cx,r.top,"滴答滴答");rainDrops(cx,r.top,r.width*.8,22)},p5:()=>hearts(r.left+60,r.top,6)})[t.id]()}
  const all=[...pack.querySelectorAll("input")].every(i=>i.checked);
  packMsg.textContent=all?"行前準備完成，就等出發了。":"";
  if(all&&t.checked){const b=pack.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,26);floatTxt(b.left+b.width/2,b.top,"準備完成！")}
 });
-sec.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open?"true":"false");if(open){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14)}});
+sec.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open?"true":"false");if(open){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;[()=>bubbles(x,y,12,["#8fae45","#6f9a2c","#b9d672"]),()=>steam(x,y,12,60),()=>hearts(x,y,7)][+b.id.slice(1)-1]()}});
 
 const form=document.getElementById("form"),plusWrap=document.getElementById("plusWrap"),plus=document.getElementById("plus"),sig=document.getElementById("sig"),msg=document.getElementById("msg"),out=document.getElementById("out"),txt=document.getElementById("txt"),pop=document.getElementById("pop"),popTxt=document.getElementById("popTxt"),copied=document.getElementById("copied");
 const labels={ok:"報名！",plus:"好，但我想加點",talk:"想先聊聊",think:"我考慮一下"};
@@ -353,7 +378,7 @@ const pops={ok:"成交！",plus:"加點<br>收到",talk:"等你<br>聊聊",think
 const val=n=>{const c=form.querySelector(`input[name=${n}]:checked`);return c?c.value:""};
 
 
-form.addEventListener("change",ev=>{const t=ev.target;if(t.name!=="date")return;if(t.checked){if(t.id==="d3")form.querySelectorAll('input[name=date]:not(#d3)').forEach(i=>i.checked=false);else document.getElementById("d3").checked=false;const r=t.parentElement.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y,14);floatTxt(x,r.top,t.id==="d3"?"好，等你提":"可以！")}});
+form.addEventListener("change",ev=>{const t=ev.target;if(t.name!=="date")return;if(t.checked){if(t.id==="d3")form.querySelectorAll('input[name=date]:not(#d3)').forEach(i=>i.checked=false);else document.getElementById("d3").checked=false;const r=t.parentElement.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;rings(x,y,t.id==="d3"?"#ff8a5c":"#8fae45",2);floatTxt(x,r.top,t.id==="d3"?"好，等你提":"可以！")}});
 const KEY="f6d20c96-fc00-4193-a574-97b6264c492e";
 const go=document.getElementById("go");
 let sending=false;
