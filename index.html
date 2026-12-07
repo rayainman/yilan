@@ -213,11 +213,12 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <p class="note" style="margin:0 0 18px">不急，想好再回。有什麼想法，直接跟我說也可以。</p>
 
 <fieldset>
-<legend>你比較想哪幾天？</legend>
+<legend>哪幾天可以？（可以複選）</legend>
 <div class="chips">
-<label><input type="radio" name="date" id="d1" value="1/7（四）～1/9（六）"><span>1/7（四）～1/9（六）</span></label>
-<label><input type="radio" name="date" id="d2" value="1/14（四）～1/16（六）"><span>1/14（四）～1/16（六）</span></label>
-<label><input type="radio" name="date" id="d3" value="都不行，我來提一個"><span>都不行，我來提一個</span></label>
+<label><input type="checkbox" name="date" id="d1" value="1/7（四）～1/9（六）"><span>1/7（四）～1/9（六）</span></label>
+<label><input type="checkbox" name="date" id="d2" value="1/14（四）～1/16（六）"><span>1/14（四）～1/16（六）</span></label>
+<label><input type="checkbox" name="date" id="d4" value="1/21（四）～1/23（六）"><span>1/21（四）～1/23（六）</span></label>
+<label><input type="checkbox" name="date" id="d3" value="都不行，我來提一個"><span>都不行，我來提一個</span></label>
 </div>
 </fieldset>
 
@@ -286,14 +287,14 @@ const pops={ok:"成交！",plus:"加點<br>收到",talk:"等你<br>聊聊",think
 const val=n=>{const c=form.querySelector(`input[name=${n}]:checked`);return c?c.value:""};
 
 
-form.addEventListener("change",ev=>{const t=ev.target;if(t.type!=="radio")return;const r=t.parentElement.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(t.name==="date"){burst(x,y,14);floatTxt(x,r.top,t.id==="d3"?"好，等你提":"就這幾天！")}});
+form.addEventListener("change",ev=>{const t=ev.target;if(t.name!=="date")return;if(t.checked){if(t.id==="d3")form.querySelectorAll('input[name=date]:not(#d3)').forEach(i=>i.checked=false);else document.getElementById("d3").checked=false;const r=t.parentElement.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y,14);floatTxt(x,r.top,t.id==="d3"?"好，等你提":"可以！")}});
 const KEY="f6d20c96-fc00-4193-a574-97b6264c492e";
 const go=document.getElementById("go");
 let sending=false;
 form.addEventListener("submit",async ev=>{
  ev.preventDefault();
  if(sending)return;
- const d=val("date"),a="ok";
+ const d=[...form.querySelectorAll("input[name=date]:checked")].map(i=>i.value).join("、"),a="ok";
  if(!d){msg.textContent="漏勾了。領隊不敢催，但還是想知道日期。";return}
  msg.textContent="";
  const now=new Date();
