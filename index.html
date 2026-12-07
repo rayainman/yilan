@@ -231,7 +231,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 
 <div id="out">
 <pre id="txt"></pre>
-<button class="btn" type="button" id="copy">複製，貼回 LINE 給我</button>
+<button class="btn" type="button" id="copy">複製，貼回來給我</button>
 <p class="note" id="copied" role="status"></p>
 </div>
 </form>
@@ -284,7 +284,7 @@ form.addEventListener("submit",ev=>{
 });
 
 document.getElementById("copy").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(txt.textContent);copied.textContent="複製好了，貼到 LINE 傳給我就行。"}
+ try{await navigator.clipboard.writeText(txt.textContent);copied.textContent="複製好了，直接貼到我們的對話就行。"}
  catch(e){const r=document.createRange();r.selectNodeContents(txt);const s=getSelection();s.removeAllRanges();s.addRange(r);copied.textContent="這裡不能自動複製，文字已經選好，長按複製就可以。"}
 });
 
