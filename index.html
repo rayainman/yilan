@@ -69,6 +69,8 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 .chips input:focus-visible+span{border-color:var(--pink)}
 .field{display:block;margin:0 0 18px}
 .field span{display:block;font-weight:700;margin-bottom:8px}
+.field textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:14px;padding:11px 14px;resize:vertical;min-height:88px}
+.field textarea:focus{outline:none;border-color:var(--pink)}
 .field input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:14px;padding:11px 14px;min-height:48px}
 .field input:focus{outline:none;border-color:var(--pink)}
 .guess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -224,6 +226,8 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 </fieldset>
 
 <label class="field" id="plusWrap"><span>許願池</span><input id="plus" type="text" maxlength="60" placeholder="想吃的、想去的，丟進來"></label>
+<label class="field"><span>雷區</span><input id="nope" type="text" maxlength="60" placeholder="不吃的、不敢吃的、不想去的"></label>
+<label class="field"><span>想說的話</span><textarea id="words" rows="3" maxlength="300" placeholder="什麼都可以"></textarea></label>
 <label class="field"><span>簽個名</span><input id="sig" type="text" maxlength="20" autocomplete="off" placeholder="簽了就不能反悔（騙你的）"></label>
 
 <div class="row"><button class="btn" type="submit" id="go">送出</button><button class="btn ghost" type="button" id="reset">重填</button></div>
@@ -279,6 +283,9 @@ form.addEventListener("submit",async ev=>{
  const gs=[1,2,3].map(i=>document.getElementById("g"+i).value.trim());
  if(gs.some(Boolean))lines.push(`劇透區我猜：${gs.map((g,i)=>`${i+1}. ${g||"放棄"}`).join("　")}`);
  if(plus.value.trim())lines.push(`許願池：${plus.value.trim()}`);
+ const nope=document.getElementById("nope").value.trim(),words=document.getElementById("words").value.trim();
+ if(nope)lines.push(`雷區：${nope}`);
+ if(words)lines.push(`想說的話：${words}`);
  lines.push(`簽名：${sig.value.trim()||"（害羞沒簽）"}`,`${today}`);
  txt.textContent=lines.join("\n");
  out.style.display="none";
