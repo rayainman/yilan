@@ -51,6 +51,24 @@ h1{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:clam
 .drop{width:3px;height:16px;border-radius:3px;background:#5fa8d3}
 .snow{width:8px;height:8px;border-radius:50%;background:#7fb4e6;box-shadow:0 0 4px #fff}
 .foot{width:10px;height:16px;border-radius:50% 50% 45% 45%;background:#9aa38f}
+.cloud{opacity:.6}
+.c1{animation:cl1 28s linear infinite}
+.c2{animation:cl2 40s linear infinite;animation-delay:-18s}
+@keyframes cl1{from{transform:translate(-70px,38px)}to{transform:translate(600px,38px)}}
+@keyframes cl2{from{transform:translate(-70px,112px) scale(.7)}to{transform:translate(600px,112px) scale(.7)}}
+.rock{transform-box:fill-box;transform-origin:50% 50%;animation:rock 3s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.steam2{stroke-dasharray:3 3;animation:steam 1.2s linear infinite}
+.sec button[aria-expanded=false]{animation:tease 5s ease-in-out infinite}
+.sec button[aria-expanded=false]:nth-child(2){animation-delay:1.6s}
+.sec button[aria-expanded=false]:nth-child(3){animation-delay:3.2s}
+@keyframes tease{0%,86%,100%{transform:none}90%{transform:rotate(-3deg)}94%{transform:rotate(3deg)}97%{transform:rotate(-1.5deg)}}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.psub{margin:0 0 14px;color:var(--soft)}
+.case{width:64px;height:60px;flex:none}
+.cfill{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#caseHeart{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+#caseHeart.on{transform:scale(1)}
 .rnote{margin:10px 0 0;color:var(--soft);font-size:14px}
 h2{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:26px;line-height:1.2;margin:0 0 4px}
 .card>p{margin:0 0 14px;color:var(--soft)}
@@ -135,7 +153,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 @keyframes wob{0%{transform:scale(.94) rotate(-2deg)}50%{transform:scale(1.04) rotate(1.5deg)}100%{transform:none}}
 .cf{position:fixed;width:9px;height:12px;border-radius:2px;pointer-events:none;z-index:50}
 .cf.hv{background:none;width:auto;height:auto;font-size:17px;line-height:1}
-@media(prefers-reduced-motion:reduce){.bob,.steam,.sec button[aria-expanded=true]{animation:none}.pop.on,.sec button{transition:none}}
+@media(prefers-reduced-motion:reduce){.cloud,.rock,.steam2,.sec button[aria-expanded=false]{animation:none}.bob,.steam,.sec button[aria-expanded=true]{animation:none}.pop.on,.sec button{transition:none}}
 </style>
 </head>
 <body>
@@ -145,6 +163,8 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <span class="tag">限量 1 位・2027 年 1 月</span>
 <h1>宜蘭，<br>一起去嗎？</h1>
 <svg class="stickers" viewBox="0 0 520 210" aria-hidden="true">
+<g class="cloud c1"><g><ellipse rx="34" ry="12" fill="#fff"/><ellipse cx="-12" cy="-8" rx="16" ry="12" fill="#fff"/><ellipse cx="10" cy="-10" rx="18" ry="14" fill="#fff"/></g></g>
+<g class="cloud c2"><g><ellipse rx="34" ry="12" fill="#fff"/><ellipse cx="-12" cy="-8" rx="16" ry="12" fill="#fff"/><ellipse cx="10" cy="-10" rx="18" ry="14" fill="#fff"/></g></g>
 <!-- moon --><g class="bob b1 tap" data-k="moon">
 <g transform="translate(430 54) rotate(-12)">
 <circle r="34" fill="#fff"/>
@@ -220,8 +240,8 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <h2>本團特色</h2>
 <p>實際內容以現場為準。</p>
 <ul class="prom">
-<li><i><svg viewBox="0 0 24 24"><path d="M16 4a8 8 0 1 0 4 14A9 9 0 0 1 16 4z" fill="#ffd34d"/></svg></i><div><b>盡量讓你睡</b><span>只有出發那天要早一點，先跟你道歉。</span></div></li>
-<li><i><svg viewBox="0 0 24 24"><path d="M3 11h18a9 7 0 0 1-18 0z" fill="#ff8a5c"/><path d="M8 8c-2-2 2-3 0-5M12 8c-2-2 2-3 0-5M16 8c-2-2 2-3 0-5" stroke="#9aa38f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></i><div><b>主打：吃</b><span>褲子建議帶鬆一點的。</span></div></li>
+<li><i><svg viewBox="0 0 24 24"><path class="rock" d="M16 4a8 8 0 1 0 4 14A9 9 0 0 1 16 4z" fill="#ffd34d"/></svg></i><div><b>盡量讓你睡</b><span>只有出發那天要早一點，先跟你道歉。</span></div></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M3 11h18a9 7 0 0 1-18 0z" fill="#ff8a5c"/><path class="steam2" d="M8 8c-2-2 2-3 0-5M12 8c-2-2 2-3 0-5M16 8c-2-2 2-3 0-5" stroke="#9aa38f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></i><div><b>主打：吃</b><span>褲子建議帶鬆一點的。</span></div></li>
 </ul>
 </section>
 
@@ -233,8 +253,16 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 </section>
 
 <section class="card">
-<h2>行前清單</h2>
-<p>準備好一樣，勾一樣。</p>
+<div class="phead"><div><h2>行前清單</h2><p class="psub">準備好一樣，勾一樣。</p></div>
+<svg class="case" id="case" viewBox="0 0 64 60" aria-hidden="true">
+<rect x="22" y="3" width="20" height="11" rx="4" fill="none" stroke="#18210c" stroke-width="4"/>
+<rect x="4" y="12" width="56" height="45" rx="10" fill="var(--chip)"/>
+<clipPath id="cc"><rect x="4" y="12" width="56" height="45" rx="10"/></clipPath>
+<rect id="caseFill" class="cfill" x="4" y="12" width="56" height="45" fill="#b9d672" clip-path="url(#cc)"/>
+<path d="M18 13v43M46 13v43" stroke="#18210c" stroke-width="2.5" opacity=".35"/>
+<path id="caseHeart" d="M32 46c-8-6-12-10-12-15a6 6 0 0 1 12-2a6 6 0 0 1 12 2c0 5-4 9-12 15z" fill="#ff6f9f"/>
+<rect x="4" y="12" width="56" height="45" rx="10" fill="none" stroke="#18210c" stroke-width="3"/>
+</svg></div>
 <div class="pack" id="pack">
 <label><input type="checkbox" id="p1"><span class="bx"></span><span class="t">空空的胃</span></label>
 <label><input type="checkbox" id="p2"><span class="bx"></span><span class="t">一雙好走的鞋</span></label>
@@ -366,7 +394,9 @@ pack.addEventListener("change",ev=>{
  const t=ev.target,r=t.parentElement.getBoundingClientRect();
  const L=t.parentElement,cy=r.top+r.height/2,cx=r.left+r.width/2;
  if(t.checked){({p1:()=>{floatTxt(cx,r.top,"咕嚕…");jelly(L)},p2:()=>steps(r.left+120,cy),p3:()=>{floatTxt(cx,r.top,"好冷");snow(cx,r.top,r.width*.8,14);shake(L)},p4:()=>{floatTxt(cx,r.top,"滴答滴答");rainDrops(cx,r.top,r.width*.8,22)},p5:()=>hearts(r.left+60,r.top,6)})[t.id]()}
- const all=[...pack.querySelectorAll("input")].every(i=>i.checked);
+ const n=pack.querySelectorAll("input:checked").length,all=n===5,cs=document.getElementById("case");
+ document.getElementById("caseFill").style.transform=`scaleY(${n/5})`;jelly(cs);
+ document.getElementById("caseHeart").classList.toggle("on",all);
  packMsg.textContent=all?"行前準備完成，就等出發了。":"";
  if(all&&t.checked){const b=pack.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,26);floatTxt(b.left+b.width/2,b.top,"準備完成！")}
 });
@@ -381,6 +411,7 @@ const val=n=>{const c=form.querySelector(`input[name=${n}]:checked`);return c?c.
 form.addEventListener("change",ev=>{const t=ev.target;if(t.name!=="date")return;if(t.checked){if(t.id==="d3")form.querySelectorAll('input[name=date]:not(#d3)').forEach(i=>i.checked=false);else document.getElementById("d3").checked=false;const r=t.parentElement.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;rings(x,y,t.id==="d3"?"#ff8a5c":"#8fae45",2);floatTxt(x,r.top,t.id==="d3"?"好，等你提":"可以！")}});
 const KEY="f6d20c96-fc00-4193-a574-97b6264c492e";
 const go=document.getElementById("go");
+const plane=()=>{if(RM)return;const r=go.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,e=document.createElement("span");e.className="pt";e.style.left=x+"px";e.style.top=y+"px";e.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24"><path d="M2 11l20-8-7 18-3-7z" fill="#ff6f9f"/><path d="M12 14l10-11" stroke="#fff" stroke-width="1.5"/></svg>';document.body.appendChild(e);const dx=innerWidth-x+60,dy=-(y+80);const a=e.animate([{transform:"translate(-50%,-50%) scale(.5)",opacity:0},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.12},{transform:`translate(calc(-50% + ${dx*.35}px),calc(-50% + 20px)) rotate(8deg)`,offset:.45},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(-30deg) scale(.8)`,opacity:1}],{duration:1700,easing:"ease-in"});a.onfinish=()=>e.remove()};
 let sending=false;
 form.addEventListener("submit",async ev=>{
  ev.preventDefault();
@@ -409,7 +440,7 @@ form.addEventListener("submit",async ev=>{
  else{go.disabled=false;go.textContent="再送一次";out.style.display="block";return}
  popTxt.innerHTML=pops[a];
  pop.classList.remove("on");void pop.offsetWidth;pop.classList.add("on");
- if(a==="ok"||a==="plus")rain();else{const r=pop.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10)}
+ plane();if(a==="ok"||a==="plus")setTimeout(rain,500);else{const r=pop.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10)}
  copied.textContent="";
 });
 
