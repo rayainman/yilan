@@ -55,9 +55,21 @@ h2{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:26px
 .days li:first-child{border-top:0;padding-top:4px}
 .days b{font-family:"Huninn",sans-serif;font-weight:400;font-size:22px;color:var(--pink);white-space:nowrap}
 .days span{font-size:17px}
-.duty{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.duty li{background:var(--chip);border-radius:999px;padding:8px 14px}
-.duty li.you{background:var(--pink);color:#fff;font-weight:700}
+.pack{display:grid;gap:8px}
+.pack label{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:14px;background:var(--chip);cursor:pointer;position:relative}
+.pack input{position:absolute;opacity:0;width:1px;height:1px}
+.pack .bx{width:26px;height:26px;border-radius:8px;border:2px solid var(--soft);display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
+.pack input:checked~.bx{background:var(--matcha);border-color:var(--matcha);transform:scale(1.1)}
+.pack input:checked~.bx::after{content:"";width:7px;height:12px;border:solid var(--matchaInk);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.pack input:checked~.t{opacity:.5;text-decoration:line-through}
+.pack input:focus-visible~.bx{outline:3px solid var(--pink);outline-offset:2px}
+.pack small{color:var(--soft);font-size:13px;margin-left:8px}
+.pack label.you{background:color-mix(in srgb,var(--pink) 16%,var(--card))}
+.pack label.you input:checked~.bx{background:var(--pink);border-color:var(--pink)}
+.pack label.you input:checked~.bx::after{border-color:#fff}
+.hint{margin:0;font-size:13px;opacity:.75}
+.tap{cursor:pointer}
+.ft{position:fixed;pointer-events:none;z-index:60;font-family:"Huninn",sans-serif;font-size:20px;color:var(--pink);white-space:nowrap;text-shadow:0 0 4px var(--card),0 0 8px var(--card)}
 form{position:relative}
 fieldset{border:0;margin:0 0 18px;padding:0}
 legend{font-weight:700;margin-bottom:8px;padding:0}
@@ -73,12 +85,6 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 .field textarea:focus{outline:none;border-color:var(--pink)}
 .field input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:14px;padding:11px 14px;min-height:48px}
 .field input:focus{outline:none;border-color:var(--pink)}
-.guess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.guess label{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:6px}
-.guess span{font-family:"Huninn",sans-serif;font-size:22px;color:var(--pink);text-align:center}
-.guess input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:14px;padding:10px 12px;min-height:46px}
-.guess input:focus{outline:none;border-color:var(--pink)}
-@media(max-width:420px){.guess{grid-template-columns:1fr}}
 .btn{font:inherit;font-weight:700;min-height:50px;padding:10px 24px;border-radius:999px;border:0;cursor:pointer;background:var(--pink);color:#fff}
 .btn.ghost{background:transparent;color:var(--soft);font-weight:500}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -111,13 +117,14 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <section class="hero">
 <span class="tag">限量 1 位・2027 年 1 月</span>
 <h1>宜蘭，<br>一起去嗎？</h1>
+<p class="hint">貼紙可以點</p>
 <svg class="stickers" viewBox="0 0 520 210" aria-hidden="true">
-<!-- moon --><g class="bob b1">
+<!-- moon --><g class="bob b1 tap" data-k="moon">
 <g transform="translate(430 54) rotate(-12)">
 <circle r="34" fill="#fff"/>
-<path d="M8-26a26 26 0 1 0 0 52a20 20 0 0 1 0-52z" fill="#ffe27a"/>
+<circle r="24" fill="#ffe27a"/><circle cx="11" cy="-7" r="20" fill="#fff"/>
 </g>
-</g><!-- matcha cup --><g class="bob b2">
+</g><!-- matcha cup --><g class="bob b2 tap" data-k="cup">
 <g transform="translate(60 40) rotate(-8)">
 <rect x="-8" y="-8" width="96" height="164" rx="22" fill="#fff"/>
 <rect x="44" y="-34" width="9" height="60" rx="4" fill="#ff6f9f"/>
@@ -127,7 +134,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <rect x="0" y="0" width="80" height="14" rx="7" fill="#18210c"/>
 <circle cx="30" cy="120" r="4" fill="#2b3b14"/><circle cx="46" cy="128" r="4" fill="#2b3b14"/><circle cx="52" cy="112" r="4" fill="#2b3b14"/>
 </g>
-</g><!-- hot pot --><g class="bob b3">
+</g><!-- hot pot --><g class="bob b3 tap" data-k="pot">
 <g transform="translate(250 140) rotate(4)">
 <ellipse cx="0" cy="8" rx="98" ry="50" fill="#fff"/>
 <path d="M-82-4h164a82 52 0 0 1-164 0z" fill="#18210c"/>
@@ -136,7 +143,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <circle cx="-34" cy="-6" r="9" fill="#fff4e8"/><circle cx="-12" cy="-10" r="7" fill="#7fb33a"/><circle cx="20" cy="-5" r="9" fill="#ff6f9f"/><circle cx="44" cy="-9" r="7" fill="#fff4e8"/>
 <path class="steam" d="M-30-34c-8-10 8-16 0-28M0-38c-8-10 8-16 0-28M30-34c-8-10 8-16 0-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
 </g>
-</g><!-- balloon --><g class="bob b4">
+</g><!-- balloon --><g class="bob b4 tap" data-k="balloon">
 <g transform="translate(440 150) rotate(10)">
 <path d="M0 32c-4 10 6 18 0 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
 <ellipse cx="0" cy="0" rx="30" ry="36" fill="#fff"/>
@@ -187,17 +194,23 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 </section>
 
 <section class="card">
-<h2>你只需要</h2>
-<ul class="duty">
-<li>空空的胃</li><li>一雙好走的鞋</li><li>負責吃</li><li>負責睡</li><li class="you">空出一隻手（備用）</li>
-</ul>
+<h2>行前清單</h2>
+<p>準備好一樣，勾一樣。</p>
+<div class="pack" id="pack">
+<label><input type="checkbox" id="p1"><span class="bx"></span><span class="t">空空的胃</span></label>
+<label><input type="checkbox" id="p2"><span class="bx"></span><span class="t">一雙好走的鞋</span></label>
+<label><input type="checkbox" id="p3"><span class="bx"></span><span class="t">厚外套<small>宜蘭一月很冷</small></span></label>
+<label><input type="checkbox" id="p4"><span class="bx"></span><span class="t">一把傘<small>宜蘭很愛下雨</small></span></label>
+<label class="you"><input type="checkbox" id="p5"><span class="bx"></span><span class="t">空出一隻手<small>備用</small></span></label>
+</div>
+<p class="note" id="packMsg" aria-live="polite"></p>
 </section>
 
 <section class="card">
 <form id="form" novalidate>
 <div class="pop" id="pop" aria-hidden="true"><span id="popTxt">走吧！</span></div>
 <h2>報名表</h2>
-<p class="note" style="margin:0 0 18px">不急，想好再回。日期可以再喬。</p>
+<p class="note" style="margin:0 0 18px">不急，想好再回。有什麼想法，直接跟我說也可以。</p>
 
 <fieldset>
 <legend>你比較想哪幾天？</legend>
@@ -208,13 +221,6 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 </div>
 </fieldset>
 
-<fieldset>
-<legend>所以，要不要一起去？</legend>
-<div class="chips">
-<label><input type="radio" name="ans" id="a1" value="ok"><span>好，走吧</span></label>
-<label><input type="radio" name="ans" id="a3" value="talk"><span>想先聊聊</span></label>
-</div>
-</fieldset>
 
 <label class="field" id="plusWrap"><span>許願池</span><input id="plus" type="text" maxlength="60" placeholder="想吃的、想去的，丟進來"></label>
 <label class="field"><span>想說的話</span><textarea id="words" rows="3" maxlength="300" placeholder="什麼都可以"></textarea></label>
@@ -250,22 +256,45 @@ const mk=(x,y,dx,dy,dur,fade,delay)=>{const e=document.createElement("span");con
 const burst=(x,y,n)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=40+Math.random()*70;mk(x,y,Math.cos(a)*d,Math.sin(a)*d-30,650+Math.random()*400,true)}};
 const rain=()=>{if(RM)return;const W=innerWidth,H=innerHeight;for(let i=0;i<80;i++){mk(Math.random()*W,-24,(Math.random()-.5)*140,H+60,1900+Math.random()*1500,false,Math.random()*900)}};
 
+const floatTxt=(x,y,t)=>{const e=document.createElement("span");e.className="ft";e.textContent=t;e.style.left=x+"px";e.style.top=y+"px";document.body.appendChild(e);const an=e.animate([{transform:"translate(-50%,0) scale(.8)",opacity:0},{transform:"translate(-50%,-14px) scale(1.1)",opacity:1,offset:.2},{transform:"translate(-50%,-56px) scale(1)",opacity:0}],{duration:1200,easing:"ease-out"});an.onfinish=()=>e.remove()};
+const say={moon:["晚安～","月亮在偷看"],cup:["+1 抹茶","微苦，但很好喝"],pot:["咕嘟咕嘟","好香"],balloon:["砰！","破了…等一下會再長出來"]};
+document.querySelector(".stickers").addEventListener("click",ev=>{
+ const g=ev.target.closest(".tap");if(!g)return;
+ const k=g.dataset.k,r=g.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,arr=say[k];
+ if(k==="balloon"){
+  if(g.dataset.gone)return;g.dataset.gone="1";
+  floatTxt(x,r.top,arr[Math.random()*arr.length|0]);burst(x,y,22);
+  const pa=g.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.4)"}],{duration:RM?1:180,fill:"forwards"});
+  setTimeout(()=>{pa.cancel();if(!RM)g.animate([{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"cubic-bezier(.3,1.6,.5,1)"});delete g.dataset.gone},2200);
+  return}
+ floatTxt(x,r.top,arr[Math.random()*arr.length|0]);burst(x,y,10);
+ if(!RM)g.animate([{transform:"scale(1)"},{transform:"scale(1.15) rotate(-6deg)"},{transform:"scale(.96) rotate(3deg)"},{transform:"scale(1)"}],{duration:450,easing:"ease-out"});
+});
+const pack=document.getElementById("pack"),packMsg=document.getElementById("packMsg");
+pack.addEventListener("change",ev=>{
+ const t=ev.target,r=t.parentElement.getBoundingClientRect();
+ if(t.checked)burst(r.left+28,r.top+r.height/2,8);
+ const all=[...pack.querySelectorAll("input")].every(i=>i.checked);
+ packMsg.textContent=all?"行前準備完成，就等出發了。":"";
+ if(all&&t.checked){const b=pack.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,26);floatTxt(b.left+b.width/2,b.top,"準備完成！")}
+});
 sec.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open?"true":"false");if(open){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14)}});
 
 const form=document.getElementById("form"),plusWrap=document.getElementById("plusWrap"),plus=document.getElementById("plus"),sig=document.getElementById("sig"),msg=document.getElementById("msg"),out=document.getElementById("out"),txt=document.getElementById("txt"),pop=document.getElementById("pop"),popTxt=document.getElementById("popTxt"),copied=document.getElementById("copied");
-const labels={ok:"好，走吧！",plus:"好，但我想加點",talk:"想先聊聊",think:"我考慮一下"};
+const labels={ok:"報名！",plus:"好，但我想加點",talk:"想先聊聊",think:"我考慮一下"};
 const pops={ok:"成交！",plus:"加點<br>收到",talk:"等你<br>聊聊",think:"假裝<br>很冷靜"};
 const val=n=>{const c=form.querySelector(`input[name=${n}]:checked`);return c?c.value:""};
 
 
+form.addEventListener("change",ev=>{const t=ev.target;if(t.type!=="radio")return;const r=t.parentElement.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(t.name==="date"){burst(x,y,14);floatTxt(x,r.top,t.id==="d3"?"好，等你提":"就這幾天！")}});
 const KEY="f6d20c96-fc00-4193-a574-97b6264c492e";
 const go=document.getElementById("go");
 let sending=false;
 form.addEventListener("submit",async ev=>{
  ev.preventDefault();
  if(sending)return;
- const d=val("date"),a=val("ans");
- if(!d||!a){msg.textContent="漏勾了。領隊不敢催，但還是想知道日期跟答案。";return}
+ const d=val("date"),a="ok";
+ if(!d){msg.textContent="漏勾了。領隊不敢催，但還是想知道日期。";return}
  msg.textContent="";
  const now=new Date();
  const today=`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
