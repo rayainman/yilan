@@ -226,12 +226,13 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 <label class="field" id="plusWrap"><span>許願池</span><input id="plus" type="text" maxlength="60" placeholder="想吃的、想去的，丟進來"></label>
 <label class="field"><span>簽個名</span><input id="sig" type="text" maxlength="20" autocomplete="off" placeholder="簽了就不能反悔（騙你的）"></label>
 
-<div class="row"><button class="btn" type="submit">送出</button><button class="btn ghost" type="button" id="reset">重填</button></div>
+<div class="row"><button class="btn" type="submit" id="go">送出</button><button class="btn ghost" type="button" id="reset">重填</button></div>
 <p class="note" id="msg" role="status"></p>
 
 <div id="out">
+<p class="note" style="margin:0 0 10px">網路好像怪怪的，沒寄出去。複製下面這段貼給我也可以：</p>
 <pre id="txt"></pre>
-<button class="btn" type="button" id="copy">複製，貼回來給我</button>
+<button class="btn" type="button" id="copy">複製</button>
 <p class="note" id="copied" role="status"></p>
 </div>
 </form>
@@ -263,8 +264,12 @@ const pops={ok:"成交！",plus:"加點<br>收到",talk:"等你<br>聊聊",think
 const val=n=>{const c=form.querySelector(`input[name=${n}]:checked`);return c?c.value:""};
 
 
-form.addEventListener("submit",ev=>{
+const KEY="f6d20c96-fc00-4193-a574-97b6264c492e";
+const go=document.getElementById("go");
+let sending=false;
+form.addEventListener("submit",async ev=>{
  ev.preventDefault();
+ if(sending)return;
  const d=val("date"),a=val("ans");
  if(!d||!a){msg.textContent="漏勾了。領隊不敢催，但還是想知道日期跟答案。";return}
  msg.textContent="";
@@ -276,7 +281,17 @@ form.addEventListener("submit",ev=>{
  if(plus.value.trim())lines.push(`許願池：${plus.value.trim()}`);
  lines.push(`簽名：${sig.value.trim()||"（害羞沒簽）"}`,`${today}`);
  txt.textContent=lines.join("\n");
- out.style.display="block";
+ out.style.display="none";
+ sending=true;go.disabled=true;go.textContent="寄送中…";
+ let ok=false;
+ try{
+  const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:`宜蘭報名表：${labels[a]}`,from_name:sig.value.trim()||"VIP",message:lines.join("\n")})});
+  const j=await res.json().catch(()=>({}));
+  ok=res.ok&&j.success!==false;
+ }catch(e){ok=false}
+ sending=false;
+ if(ok){go.textContent="已送出";msg.textContent=a==="ok"?"領隊收到了！":"收到，等你聊聊。"}
+ else{go.disabled=false;go.textContent="再送一次";out.style.display="block";return}
  popTxt.innerHTML=pops[a];
  pop.classList.remove("on");void pop.offsetWidth;pop.classList.add("on");
  if(a==="ok"||a==="plus")rain();else{const r=pop.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10)}
@@ -284,11 +299,11 @@ form.addEventListener("submit",ev=>{
 });
 
 document.getElementById("copy").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(txt.textContent);copied.textContent="複製好了，直接貼到我們的對話就行。"}
+ try{await navigator.clipboard.writeText(txt.textContent);copied.textContent="複製好了，貼到我們的對話就行。"}
  catch(e){const r=document.createRange();r.selectNodeContents(txt);const s=getSelection();s.removeAllRanges();s.addRange(r);copied.textContent="這裡不能自動複製，文字已經選好，長按複製就可以。"}
 });
 
-document.getElementById("reset").addEventListener("click",()=>{form.reset();out.style.display="none";pop.classList.remove("on");msg.textContent="";copied.textContent=""});
+document.getElementById("reset").addEventListener("click",()=>{form.reset();go.disabled=false;go.textContent="送出";out.style.display="none";pop.classList.remove("on");msg.textContent="";copied.textContent=""});
 }
 </script>
 </body>
