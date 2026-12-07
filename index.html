@@ -216,15 +216,6 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 </div>
 </fieldset>
 
-<fieldset>
-<legend>順便猜一下劇透區（可以不猜）</legend>
-<div class="guess">
-<label><span>1</span><input id="g1" type="text" maxlength="20"></label>
-<label><span>2</span><input id="g2" type="text" maxlength="20"></label>
-<label><span>3</span><input id="g3" type="text" maxlength="20"></label>
-</div>
-</fieldset>
-
 <label class="field" id="plusWrap"><span>許願池</span><input id="plus" type="text" maxlength="60" placeholder="想吃的、想去的，丟進來"></label>
 <label class="field"><span>雷區</span><input id="nope" type="text" maxlength="60" placeholder="不吃的、不敢吃的、不想去的"></label>
 <label class="field"><span>想說的話</span><textarea id="words" rows="3" maxlength="300" placeholder="什麼都可以"></textarea></label>
@@ -280,8 +271,6 @@ form.addEventListener("submit",async ev=>{
  const now=new Date();
  const today=`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
  const lines=["【宜蘭三天兩夜・報名表】",labels[a],`想去的日子：${d}`];
- const gs=[1,2,3].map(i=>document.getElementById("g"+i).value.trim());
- if(gs.some(Boolean))lines.push(`劇透區我猜：${gs.map((g,i)=>`${i+1}. ${g||"放棄"}`).join("　")}`);
  if(plus.value.trim())lines.push(`許願池：${plus.value.trim()}`);
  const nope=document.getElementById("nope").value.trim(),words=document.getElementById("words").value.trim();
  if(nope)lines.push(`雷區：${nope}`);
